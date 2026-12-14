@@ -34,6 +34,7 @@
 %% Packages carried over from the thesis
 \usepackage{siunitx}   % \ang
 \usepackage{listings}  % code listings
+\usepackage{epstopdf}  % converts the .eps figures to PDF for pdflatex
 
 %% Acronyms (same definitions as the thesis, see acronyms.tex).
 %% No list of acronyms is printed, so no makeglossaries step is needed:
@@ -292,7 +293,7 @@ These effects were chosen as they were present on v2 of the \gls{tt} and thus ca
 \subsection{Click effect}
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\linewidth]{figures/Click_example1.pdf}
+    \includegraphics[width=\linewidth]{figures/Click_example1.eps}
     \caption{Example of the maximum torque of the click function when the distance of the clicks and the maximum torque are linearly dependent on one another. Modulo 1 and 2 represent the value at which the linear equation is modulated by.}
     \Description{Plot of the click function's maximum torque against position for two modulo values, showing sawtooth-shaped curves.}
     \label{fig:click_effect_trq}
@@ -323,7 +324,7 @@ double Function_Generator::calculate(double x){
 \end{lstlisting}
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\linewidth]{figures/function_example1.pdf}
+    \includegraphics[width=\linewidth]{figures/function_example1.eps}
     \caption{Example of the logistic function at different values of $\alpha$}
     \Description{Plot of several S-shaped logistic curves ranging from -1 to 1, each with a different steepness.}
     \label{fig:logistic_equation}
@@ -446,7 +447,7 @@ The maximum torque of the MJ5208 is $1.7 Nm$~\cite{Pieper2}. The TorqueTuner v2 
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\linewidth]{figures/torque_response_multiple_runs1.pdf}
+    \includegraphics[width=\linewidth]{figures/torque_response_multiple_runs1.eps}
     \caption{The recording of the torque from the internally recorded values of the Moteus controller.}
     \Description{Plot of torque reported by the Moteus controller against command step, increasing linearly across several runs.}
     \label{fig:t_init_out}
@@ -456,7 +457,7 @@ V3 of the \gls{tt} removes the software limitation the v2 had, allowing the Torq
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\linewidth]{figures/torque_out.pdf}
+    \includegraphics[width=\linewidth]{figures/torque_out.eps}
     \caption{The recording of the torque from the Valor 1000 Compact Scale~\cite{Valor1000Compact}.}
     \Description{Plot of torque computed from the scale readings against command step, rising linearly then dropping after about 20 steps.}
     \label{fig:tout}
@@ -467,14 +468,14 @@ Validating the recorded torque values of the Moteus controller, the values, as s
 \begin{figure*}[t]
    \begin{minipage}{0.48\textwidth}
      \centering
-     \includegraphics[width=1\linewidth]{figures/collected_tests.pdf}
+     \includegraphics[width=1\linewidth]{figures/collected_tests.eps}
      \caption{Recorded Torque from the Moteus Controller after 3 tests. Each step is an increase in the command position by 0.01 rotation.}
      \Description{Plot of the controller's recorded torque for three consecutive test runs against command step.}
      \label{Fig:postests}
    \end{minipage}\hfill
    \begin{minipage}{0.48\textwidth}
      \centering
-     \includegraphics[width=1\linewidth]{figures/err_std.pdf}
+     \includegraphics[width=1\linewidth]{figures/err_std.eps}
      \caption{The mean and standard deviation of the recorded torque.}
      \Description{Plot of the mean recorded torque across the three runs with a standard deviation band, against command step.}
      \label{Fig:stderr}
@@ -485,7 +486,7 @@ Further tests showed a maintained linearity in response. With each subsequent ru
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\linewidth]{figures/torque_temp_extended.pdf}
+    \includegraphics[width=\linewidth]{figures/torque_temp_extended.eps}
     \caption{A test conducted to observe the increase in temperature of the Moteus Controller when the motor is applying its maximum torque. The red vertical line indicates when the motor has reached max torque output. The output temperature data is formatted in integer values.}
     \Description{Plot of controller temperature and torque over time; temperature climbs steadily after the motor reaches maximum torque.}
     \label{fig:tte}
@@ -497,7 +498,7 @@ Suspecting that the MJBots system's running temperature is causing the reduction
 Subsequently, I performed two more tests as seen in Fig.~\ref{fig:tht} that demonstrate that the power limit was derated~\cite{MJBOTS_Moaar_Power_2025} to avoid any damage to the components.
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\linewidth]{figures/two_held_tests.pdf}
+    \includegraphics[width=\linewidth]{figures/two_held_tests.eps}
     \caption{Two subsequent tests conduct to verify the time it takes until the Moteus controller regulates the power supplied at max continuous torque to the motor to prevent any thermal damage to the \gls{mosfet} on the controller.}
     \Description{Plot of torque over time for two held maximum-torque tests, showing the torque being reduced after a period of sustained load.}
     \label{fig:tht}
@@ -506,7 +507,7 @@ Subsequently, I performed two more tests as seen in Fig.~\ref{fig:tht} that demo
 To compare, regular use of the TorqueTuner has haptic effects, like the spring effect, outputting torque values well below that of the max torque and usually in intermittent periods, as Fig.~\ref{fig:pt} demonstrates.
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=\linewidth]{figures/perftest.pdf}
+    \includegraphics[width=\linewidth]{figures/perftest.eps}
     \caption{This figure exhibits an average use case of the TorqueTuner v3 using the spring effect as described in Subsec.~\ref{subsec:spring}. Left Pane, output torque over time, right pane the change in temperature. In the span of 35 seconds, the system held a temperature between 34 and 35 Celsius.}
     \Description{Two side-by-side plots: intermittent low torque values over time, and a nearly flat temperature trace.}
     \label{fig:pt}
@@ -517,11 +518,11 @@ The stability of the haptic effects on versions 2 and 3 of the TorqueTuner was t
 \begin{figure*}[t]
    \begin{minipage}{.48\textwidth}
      \centering
-     \includegraphics[width=1\linewidth]{figures/ESPTest22.pdf}
+     \includegraphics[width=1\linewidth]{figures/ESPTest22.eps}
    \end{minipage}\hfill
    \begin{minipage}{.48\textwidth}
      \centering
-     \includegraphics[width=1\linewidth]{figures/RTest3.pdf}
+     \includegraphics[width=1\linewidth]{figures/RTest3.eps}
    \end{minipage}
         \caption{Comparison of Linear Spring Effect in TorqueTuner versions 2 and 3. (Left) The ESP-32 TorqueTuner's angle output. \textcolor{green}{A} is the initial angular position of the motor. \textcolor{red}{B} originates from the motor suddenly twitching. \textcolor{blue}{C} is the self-oscillation of the motor when at rest and after being acted upon. (Right) v3 angle out with a lack of glitches.}
         \Description{Two plots of normalized angle over time. The left (v2) shows a sudden jump between extremes and sustained oscillations; the right (v3) shows a smooth return to the rest position.}
